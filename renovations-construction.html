@@ -10,7 +10,27 @@
 @media(max-width:900px){.nav-links{display:none;position:absolute;top:78px;left:0;right:0;padding:20px 24px;background:white;flex-direction:column;align-items:stretch;gap:17px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-toggle{display:block}.nav-item-dropdown{display:block}.dropdown-menu{display:block;position:static;box-shadow:none;border:0;border-left:2px solid var(--steel);margin:5px 0 0 10px}.service-grid,.project-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:580px){.container{width:calc(100% - 34px)}.topbar .container{justify-content:center}.topbar span:last-child{display:none}.hero{padding:82px 0}.section{padding:68px 0}.service-grid,.project-grid,.steps,.why-grid,.footer-grid,.form{grid-template-columns:1fr}.field.full{grid-column:auto}.service-card img{height:190px}.modal-gallery{grid-template-columns:1fr}.modal-gallery img{height:200px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head><body>
+</style>
+<style id="camstays-mobile-navigation-fix">
+/* Consistent responsive header and mobile menu */
+.nav{position:relative;z-index:1000}
+.nav-inner{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.nav-inner>.brand,.nav-inner>a{display:inline-flex;align-items:center;flex:0 0 auto}
+.menu-toggle{display:none;border:0;background:transparent;color:#263746;font-size:30px;line-height:1;padding:8px;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:26px}
+@media(max-width:900px){
+ .menu-toggle{display:block}
+ .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;width:100%;box-sizing:border-box;background:#fff;padding:20px 24px 26px;flex-direction:column;align-items:stretch;gap:16px;border-top:1px solid #e4e9e7;border-bottom:1px solid #dfe6e3;box-shadow:0 14px 24px rgba(38,55,70,.12);z-index:1001}
+ .nav-links.open{display:flex!important}
+ .nav-links>a,.nav-item-dropdown>.services-link{display:flex;align-items:center;min-height:38px}
+ .nav-item-dropdown{display:block;width:100%}
+ .nav-item-dropdown .dropdown-menu{display:none!important;position:static;min-width:0;margin:5px 0 4px 10px;padding:4px 0 4px 12px;border:0;border-left:2px solid #84949A;border-radius:0;box-shadow:none;background:transparent}
+ .nav-item-dropdown.open .dropdown-menu{display:block!important}
+ .nav-item-dropdown .dropdown-menu a{display:block;white-space:normal;padding:10px 12px}
+ .nav-links .nav-cta{justify-content:center;margin-top:4px;padding:14px 18px}
+}
+</style>
+</head><body>
 <div class="topbar"><div class="container"><span>Property Solutions · Construction · Accommodation</span><span><a href="mailto:info@camstays.ca">info@camstays.ca</a></span></div></div>
 <header class="nav"><div class="container nav-inner"><a href="index.html"><img class="brand-logo" src="assets/camstays-primary-logo.png" alt="CAMSTAYS LTD."></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><div class="nav-item-dropdown"><a href="renovations-construction.html">Services ▾</a><div class="dropdown-menu"><a href="renovations-construction.html">Construction &amp; Renovations</a><a href="accommodation.html">Accommodation Services</a></div></div><a class="nav-cta" href="contact.html">Contact Us ↗</a></nav></div></header>
 <main>
@@ -51,4 +71,21 @@ document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('clic
 function openProject(p){const photos=[p.cover,...(p.gallery||[])].filter(Boolean);document.getElementById('modal-content').innerHTML='<span class="eyebrow">'+safe((p.status||'').toUpperCase())+'</span><h2 id="modal-title">'+safe(p.title)+'</h2><p>'+safe(p.location||'')+' · '+safe(p.category||'')+'</p><p>'+safe(p.overview||p.summary||'')+'</p><h3>Scope of Work</h3><p>'+safe(p.scope||'Details to be added.')+'</p><div class="modal-gallery">'+photos.map(src=>'<img src="'+safe(src)+'" alt="Project photograph">').join('')+'</div><p>'+safe(p.highlights||'')+'</p>'+(p.completionDate?'<p><strong>Completion:</strong> '+safe(p.completionDate)+'</p>':'')+(p.expectedCompletion?'<p><strong>Expected completion:</strong> '+safe(p.expectedCompletion)+'</p>':'');document.getElementById('project-modal').classList.add('open')}
 document.querySelector('.modal-close').addEventListener('click',()=>document.getElementById('project-modal').classList.remove('open'));document.getElementById('project-modal').addEventListener('click',e=>{if(e.target.id==='project-modal')e.currentTarget.classList.remove('open')});
 fetch('content/projects.json').then(r=>r.ok?r.json():[]).then(data=>{const entries=Array.isArray(data)?data:(data&&Array.isArray(data.projects)?data.projects:[]);projects=entries.filter(p=>p.published===true);renderProjects()}).catch(()=>renderProjects());
-</script></body></html>
+</script>
+<script id="camstays-mobile-navigation-behaviour">
+(()=>{
+ const header=document.querySelector('.nav');
+ if(!header)return;
+ const menu=header.querySelector('.menu-toggle');
+ const nav=header.querySelector('.nav-links');
+ const services=header.querySelector('.nav-item-dropdown');
+ const trigger=services&&services.querySelector('.services-link, a');
+ const close=()=>{nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Open navigation');if(menu)menu.textContent='☰';services?.classList.remove('open');trigger?.setAttribute('aria-expanded','false')};
+ menu?.addEventListener('click',()=>{const opened=!nav.classList.contains('open');nav.classList.toggle('open',opened);menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Close navigation':'Open navigation');menu.textContent=opened?'×':'☰';if(!opened){services?.classList.remove('open');trigger?.setAttribute('aria-expanded','false')}});
+ trigger?.addEventListener('click',e=>{if(window.matchMedia('(max-width:900px)').matches){e.preventDefault();const opened=!services.classList.contains('open');services.classList.toggle('open',opened);trigger.setAttribute('aria-expanded',String(opened))}});
+ nav?.querySelectorAll('a').forEach(a=>{if(a!==trigger)a.addEventListener('click',close)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>900)close()});
+})();
+</script>
+</body></html>
