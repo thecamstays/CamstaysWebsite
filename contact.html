@@ -32,6 +32,26 @@
 .nav-item-dropdown .dropdown-menu a{white-space:normal;padding:9px 12px}
 }
 </style>
+
+<style id="camstays-mobile-navigation-fix">
+/* Consistent responsive header and mobile menu */
+.nav{position:relative;z-index:1000}
+.nav-inner{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:76px}
+.nav-inner>.brand,.nav-inner>a{display:inline-flex;align-items:center;flex:0 0 auto}
+.menu-toggle{display:none;border:0;background:transparent;color:#263746;font-size:30px;line-height:1;padding:8px;cursor:pointer}
+.nav-links{display:flex;align-items:center;gap:26px}
+@media(max-width:900px){
+ .menu-toggle{display:block}
+ .nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;width:100%;box-sizing:border-box;background:#fff;padding:20px 24px 26px;flex-direction:column;align-items:stretch;gap:16px;border-top:1px solid #e4e9e7;border-bottom:1px solid #dfe6e3;box-shadow:0 14px 24px rgba(38,55,70,.12);z-index:1001}
+ .nav-links.open{display:flex!important}
+ .nav-links>a,.nav-item-dropdown>.services-link{display:flex;align-items:center;min-height:38px}
+ .nav-item-dropdown{display:block;width:100%}
+ .nav-item-dropdown .dropdown-menu{display:none!important;position:static;min-width:0;margin:5px 0 4px 10px;padding:4px 0 4px 12px;border:0;border-left:2px solid #84949A;border-radius:0;box-shadow:none;background:transparent}
+ .nav-item-dropdown.open .dropdown-menu{display:block!important}
+ .nav-item-dropdown .dropdown-menu a{display:block;white-space:normal;padding:10px 12px}
+ .nav-links .nav-cta{justify-content:center;margin-top:4px;padding:14px 18px}
+}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="container"><span>Property Solutions · Construction · Accommodation</span><span><a href="mailto:info@camstays.ca">info@camstays.ca</a></span></div></div>
@@ -77,6 +97,23 @@ const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.enquiry-link').forEach(link=>link.addEventListener('click',()=>{document.getElementById('enquiry-type').value=link.dataset.enquiry}));
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+<script id="camstays-mobile-navigation-behaviour">
+(()=>{
+ const header=document.querySelector('.nav');
+ if(!header)return;
+ const menu=header.querySelector('.menu-toggle');
+ const nav=header.querySelector('.nav-links');
+ const services=header.querySelector('.nav-item-dropdown');
+ const trigger=services&&services.querySelector('.services-link, a');
+ const close=()=>{nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Open navigation');if(menu)menu.textContent='☰';services?.classList.remove('open');trigger?.setAttribute('aria-expanded','false')};
+ menu?.addEventListener('click',()=>{const opened=!nav.classList.contains('open');nav.classList.toggle('open',opened);menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Close navigation':'Open navigation');menu.textContent=opened?'×':'☰';if(!opened){services?.classList.remove('open');trigger?.setAttribute('aria-expanded','false')}});
+ trigger?.addEventListener('click',e=>{if(window.matchMedia('(max-width:900px)').matches){e.preventDefault();const opened=!services.classList.contains('open');services.classList.toggle('open',opened);trigger.setAttribute('aria-expanded',String(opened))}});
+ nav?.querySelectorAll('a').forEach(a=>{if(a!==trigger)a.addEventListener('click',close)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>900)close()});
+})();
 </script>
 </body>
 </html>
