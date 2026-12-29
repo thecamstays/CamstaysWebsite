@@ -55,10 +55,84 @@ h1,h2,h3,.brand,.eyebrow,.nav-links a{font-family:'Oswald',Montserrat,sans-serif
 html,body,body *{font-family:var(--camstays-font)!important}
 input,select,textarea,button{font-family:var(--camstays-font)!important}
 </style>
+<style id="camstays-layout-repair">
+/* Shared CAMSTAYS layout repair */
+:root{--cam-charcoal:#263746;--cam-green:#174B35;--cam-steel:#84949A;--cam-line:#dfe6e3}
+html{scroll-padding-top:90px}
+body{overflow-x:hidden}
+.container{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+header.nav{position:sticky!important;top:0!important;z-index:1000!important;width:100%;background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--cam-line)!important;box-shadow:0 3px 14px rgba(38,55,70,.05);backdrop-filter:blur(12px)}
+header.nav .nav-inner{min-height:82px;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:28px!important}
+header.nav .brand{display:flex;align-items:center;flex:0 0 auto;min-width:0}
+header.nav .brand-logo{display:block;width:auto;height:auto;max-width:205px;max-height:58px;object-fit:contain}
+header.nav .nav-links{display:flex!important;position:static!important;inset:auto!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(14px,1.8vw,28px)!important;flex:1 1 auto!important;min-width:0;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;white-space:nowrap}
+header.nav .nav-links>a,header.nav .services-link{display:inline-flex;align-items:center;gap:7px;color:var(--cam-charcoal)!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;line-height:1.35;padding:10px 0!important}
+header.nav .nav-links>a:hover,header.nav .services-link:hover{color:var(--cam-green)!important}
+header.nav .nav-item-dropdown{position:relative!important;display:flex!important;align-items:center!important}
+header.nav .dropdown-menu{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;left:-16px!important;min-width:250px!important;padding:8px!important;background:#fff!important;border:1px solid var(--cam-line)!important;border-radius:6px!important;box-shadow:0 16px 34px rgba(38,55,70,.14)!important;z-index:1100!important}
+header.nav .nav-item-dropdown:hover>.dropdown-menu,header.nav .nav-item-dropdown:focus-within>.dropdown-menu{display:block!important}
+header.nav .dropdown-menu a{display:block!important;padding:12px 13px!important;color:var(--cam-charcoal)!important;text-decoration:none!important;white-space:normal!important;border-radius:4px}
+header.nav .dropdown-menu a:hover{background:#f2f5f4!important;color:var(--cam-green)!important}
+header.nav .nav-links>a.nav-cta{padding:13px 18px!important;background:var(--cam-green)!important;color:#fff!important;border-radius:2px!important}
+header.nav .menu-toggle{display:none!important}
+.footer{background:var(--cam-charcoal)!important;color:#e5ecee!important;padding:52px 0 22px!important}
+.footer-inner{display:block}
+.footer-grid{display:grid!important;grid-template-columns:1.35fr 1fr 1fr!important;gap:48px!important;align-items:start!important}
+.footer-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0}
+.footer .brand-logo{display:block;width:auto;height:auto;max-width:190px;max-height:64px;object-fit:contain;background:#fff;border-radius:4px;padding:8px}
+.footer h3{margin:0 0 7px;color:#fff;font-size:16px}
+.footer p{max-width:390px;color:#c5d0d3;line-height:1.75;margin:8px 0 0}
+.footer a,.footer span{color:#c5d0d3;text-decoration:none;line-height:1.65;overflow-wrap:anywhere}
+.footer a:hover{color:#fff;text-decoration:underline}
+.footer .copyright{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);margin-top:35px;padding-top:18px;font-size:13px}
+main section{scroll-margin-top:100px}
+main .section,main .page-section{padding-block:clamp(52px,7vw,88px)}
+main .container>*{min-width:0}
+main img{max-width:100%;height:auto}
+main .status-grid,main .gallery,main .project-grid{gap:22px}
+main .pending{min-height:170px}
+.simple-form{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;align-items:start}
+.simple-form input,.simple-form select,.simple-form textarea{width:100%!important;min-width:0!important;max-width:100%;padding:14px 15px!important;border:1px solid #cbd5d1!important;border-radius:3px!important;background:#fff!important;color:var(--cam-charcoal)!important;font:inherit!important}
+.simple-form textarea{min-height:150px;resize:vertical}
+.simple-form button{justify-self:start;min-height:48px;padding:13px 22px;border:0;border-radius:2px;background:var(--cam-green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.simple-form button:hover{background:#103b2a}
+#projects,.project-band{display:none!important}
+@media(max-width:1080px){
+ header.nav .nav-inner{min-height:76px}
+ header.nav .menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;margin-left:auto;padding:9px 12px!important;border:1px solid var(--cam-line)!important;border-radius:4px;background:#fff!important;color:var(--cam-charcoal)!important;font-size:27px!important;line-height:1;cursor:pointer}
+ header.nav .nav-links{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;width:100%!important;max-height:calc(100vh - 76px);overflow-y:auto;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:2px!important;padding:14px 24px 22px!important;background:#fff!important;border-top:1px solid var(--cam-line)!important;border-bottom:1px solid var(--cam-line)!important;box-shadow:0 16px 25px rgba(38,55,70,.12)!important;white-space:normal!important}
+ header.nav .nav-links.open{display:flex!important}
+ header.nav .nav-links>a,header.nav .services-link{display:flex!important;width:100%;padding:13px 4px!important;font-size:16px!important}
+ header.nav .nav-item-dropdown{display:block!important;width:100%}
+ header.nav .dropdown-menu{display:none!important;position:static!important;min-width:0!important;margin:3px 0 8px 8px!important;padding:4px 0 4px 12px!important;border:0!important;border-left:2px solid var(--cam-steel)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+ header.nav .nav-item-dropdown.open>.dropdown-menu{display:block!important}
+ header.nav .nav-item-dropdown:hover>.dropdown-menu{display:none!important}
+ header.nav .nav-item-dropdown.open:hover>.dropdown-menu{display:block!important}
+ header.nav .nav-links>a.nav-cta{justify-content:center;margin-top:8px;padding:13px 18px!important}
+ .footer-grid{grid-template-columns:1fr 1fr!important;gap:32px!important}
+ .footer-brand{grid-column:1/-1}
+}
+@media(max-width:640px){
+ .container{width:min(100% - 36px,1200px)}
+ header.nav .brand-logo{max-width:176px;max-height:50px}
+ .footer{padding:40px 0 18px!important}
+ .footer-grid{grid-template-columns:1fr!important;gap:27px!important}
+ .footer-brand{grid-column:auto}
+ .footer .copyright{margin-top:26px;flex-direction:column;gap:6px}
+ .simple-form{grid-template-columns:1fr!important}
+ main .section,main .page-section{padding-block:48px}
+}
+</style>
 </head><body>
 <div class="topbar"><div class="container"><span>Renovations · Construction · Accommodations</span><span><a href="mailto:info@camstays.ca">info@camstays.ca</a></span></div></div>
-<header class="nav"><div class="container nav-inner"><a class="brand" href="index.html" aria-label="CAMSTAYS home"><img class="brand-logo" src="assets/camstays-primary-logo.png" alt="CAMSTAYS"></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav-links" aria-label="Main navigation">
-<a href="index.html"><span aria-hidden="true">⌂</span> Home</a><a href="about.html">Our Company</a><div class="nav-item-dropdown"><a class="services-link" href="renovations-construction.html" aria-haspopup="true" aria-expanded="false">Our Expertise <span aria-hidden="true">▾</span></a><div class="dropdown-menu"><a href="renovations-construction.html">Construction &amp; Renovations</a><a href="accommodation.html">Accommodation Services</a></div></div><a href="projects.html">Our Projects</a><a class="nav-cta" href="contact.html">Connect With Us ↗</a></nav></div></header>
+<header class="nav"><div class="container nav-inner">
+<a class="brand" href="index.html" aria-label="CAMSTAYS home"><img class="brand-logo" src="assets/camstays-primary-logo.png" alt="CAMSTAYS"></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+<nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="about.html">Our Company</a>
+<div class="nav-item-dropdown"><a class="services-link" href="renovations-construction.html" aria-haspopup="true" aria-expanded="false">Our Expertise <span aria-hidden="true">▾</span></a><div class="dropdown-menu"><a href="renovations-construction.html">Construction &amp; Renovations</a><a href="accommodation.html">Accommodation Services</a></div></div>
+<a class="nav-cta" href="contact.html">Connect With Us ↗</a>
+</nav></div></header>
 <main>
 <section class="hero"><div class="container"><div class="eyebrow">Construction &amp; Renovations</div><h1>Renovations &amp;<br>Construction</h1><p>Improving, transforming and enhancing residential properties through quality renovations, construction and property improvement solutions.</p><p>Whether upgrading an existing property, renovating a living space or planning a construction project, we aim to deliver practical solutions with quality and attention to detail.</p><a class="btn" href="#quote">Request a Renovation Quote ↗</a></div></section>
 <section class="section"><div class="container intro"><div class="eyebrow">Section A · Our Services</div><h2>Practical solutions for better spaces.</h2><p>Explore the renovation and construction services offered by Construction &amp; Renovations.</p><div class="service-grid">
@@ -71,11 +145,24 @@ input,select,textarea,button{font-family:var(--camstays-font)!important}
 </div></div></section>
 
 <section class="section process"><div class="container"><div class="eyebrow">Section C · Our Renovation Process</div><h2>Five steps. One clear process.</h2><p>We keep each stage focused on understanding the work, coordinating the details and delivering a considered handover.</p><div class="steps"><article class="step"><div class="step-num">01</div><h3>Initial Consultation</h3><p>Understand requirements and expectations.</p></article><article class="step"><div class="step-num">02</div><h3>Site Assessment</h3><p>Review the property and project requirements.</p></article><article class="step"><div class="step-num">03</div><h3>Planning &amp; Quotation</h3><p>Prepare scope, proposed timeline and estimate.</p></article><article class="step"><div class="step-num">04</div><h3>Execution &amp; Coordination</h3><p>Coordinate the work and monitor progress.</p></article><article class="step"><div class="step-num">05</div><h3>Completion &amp; Handover</h3><p>Review completed work and coordinate handover.</p></article></div></div></section>
-<section class="section"><div class="container"><div class="eyebrow">Why choose CAMSTAYS?</div><h2>A complete, dependable approach to every space.</h2><p>Whether you are upgrading a residential home, refreshing a commercial facility, or preparing a property for guests, we bring reliable craftsmanship and seamless project management to every space.</p><div class="why-grid"><article class="why-card"><h3>Complete Turnkey Solutions</h3><p>We handle everything under one roof—from custom kitchens and washrooms to precision flooring and blinds—eliminating the hassle of juggling multiple contractors.</p></article><article class="why-card"><h3>Commercial &amp; Residential Expertise</h3><p>Our team understands the distinct demands of both sectors, delivering durable, code-compliant commercial spaces and comfortable, modern residential renovations.</p></article><article class="why-card"><h3>Built for Accommodation &amp; Hospitality</h3><p>With specialized support in accommodation services, we design and renovate spaces that maximize durability and guest comfort.</p></article></div><p style="margin-top:28px"><a class="btn btn-outline" href="projects.html">Explore Our Projects ↗</a></p></div></section>
-<section class="section quote" id="quote"><div class="container"><div class="section-head"><div class="eyebrow">Start a conversation</div><h2>Tell us how to reach you.</h2><p>Keep it simple. Share your name and phone number and our team will contact you. You can also email us directly at <a href="mailto:info@camstays.ca">info@camstays.ca</a>.</p></div><form class="simple-form" name="renovation-callback" method="POST" action="https://formsubmit.co/info@camstays.ca"><input type="hidden" name="_subject" value="CAMSTAYS renovation callback request"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none"><label class="sr-only" for="renovation-name">Your name</label><input id="renovation-name" name="name" placeholder="Your name" autocomplete="name" required><label class="sr-only" for="renovation-phone">Phone number</label><input id="renovation-phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel" required><button type="submit">Request a Call ↗</button></form></div></section>
+<section class="section"><div class="container"><div class="eyebrow">Why choose CAMSTAYS?</div><h2>A complete, dependable approach to every space.</h2><p>Whether you are upgrading a residential home, refreshing a commercial facility, or preparing a property for guests, we bring reliable craftsmanship and seamless project management to every space.</p><div class="why-grid"><article class="why-card"><h3>Complete Turnkey Solutions</h3><p>We handle everything under one roof—from custom kitchens and washrooms to precision flooring and blinds—eliminating the hassle of juggling multiple contractors.</p></article><article class="why-card"><h3>Commercial &amp; Residential Expertise</h3><p>Our team understands the distinct demands of both sectors, delivering durable, code-compliant commercial spaces and comfortable, modern residential renovations.</p></article><article class="why-card"><h3>Built for Accommodation &amp; Hospitality</h3><p>With specialized support in accommodation services, we design and renovate spaces that maximize durability and guest comfort.</p></article></div><p style="margin-top:28px"><a class="btn btn-outline" href="renovations-construction.html">Explore Our Projects ↗</a></p></div></section>
+<section class="section quote" id="quote"><div class="container"><div class="section-head"><div class="eyebrow">Start a conversation</div><h2>Tell us how to reach you.</h2><p>Keep it simple. Share your name and phone number and our team will contact you. You can also email us directly at <a href="mailto:info@camstays.ca">info@camstays.ca</a>.</p></div><form class="simple-form" name="camstays-general-enquiry" method="POST" action="https://formsubmit.co/info@camstays.ca">
+<input type="hidden" name="_subject" value="New CAMSTAYS website enquiry"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+<label class="sr-only" for="contact-name">Full name</label><input id="contact-name" name="name" placeholder="Full name" autocomplete="name" required>
+<label class="sr-only" for="contact-email">Email address</label><input id="contact-email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+<label class="sr-only" for="contact-phone">Phone number</label><input id="contact-phone" name="phone" type="tel" placeholder="Phone number" autocomplete="tel">
+<label class="sr-only" for="enquiry-type">Enquiry type</label><select id="enquiry-type" name="enquiry_type" required><option value="">Select an enquiry type</option><option>Renovations &amp; Construction</option><option>Accommodation Services</option><option>Corporate Partnership Enquiry</option><option>General Enquiry</option></select>
+<label class="sr-only" for="contact-message">Your message</label><textarea id="contact-message" name="message" placeholder="Tell us about your enquiry" required></textarea>
+<button type="submit">Send Enquiry ↗</button></form></div></section>
 </main>
 <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-panel"><button class="modal-close" aria-label="Close project details">×</button><div id="modal-content"></div></div></div>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><img class="brand-logo" src="assets/camstays-primary-logo.png" alt="CAMSTAYS LTD."><p style="margin-top:18px">Quality, comfort and reliable property solutions.</p></div><div><h3>Explore</h3><a href="about.html">About Us</a><a href="renovations-construction.html">Construction &amp; Renovations</a><a href="accommodation.html">Accommodation Services</a><a href="contact.html">Contact Us</a><a href="projects.html">Our Projects</a></div><div><h3>Contact</h3><a href="mailto:info@camstays.ca">info@camstays.ca</a><a href="tel:+15199925203">519 992 5203</a></div></div><div class="footer-social"><h3>Follow CAMSTAYS</h3><div style="display:flex;gap:12px;align-items:center"><span aria-label="Facebook" title="Facebook" style="width:40px;height:40px;border:1px solid #84949A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg></span><span aria-label="Instagram" title="Instagram" style="width:40px;height:40px;border:1px solid #84949A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span aria-label="LinkedIn" title="LinkedIn" style="width:40px;height:40px;border:1px solid #84949A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5.2 8.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.7 10h3v10h-3zM9 10h2.9v1.4h.1a3.2 3.2 0 0 1 2.9-1.6c3.1 0 3.7 2 3.7 4.6V20h-3v-5c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20H9z"/></svg></span></div><p style="font-size:12px;color:#b9c5c8;margin-top:10px">Social profiles coming soon</p></div><div class="copyright">© <span id="year"></span> CAMSTAYS LTD. All rights reserved.</div></div></footer>
+<footer class="footer"><div class="container footer-inner">
+<div class="footer-grid">
+<div class="footer-brand"><a class="footer-logo-wrap" href="index.html" aria-label="CAMSTAYS home"><img class="brand-logo" src="assets/camstays-primary-logo.png" alt="CAMSTAYS LTD."></a><p>Quality, comfort and reliable property solutions. CAMSTAYS LTD. brings property renovations, construction and furnished accommodation together.</p></div>
+<div><h3>Explore</h3><a href="about.html">About Us</a><a href="renovations-construction.html">Renovations &amp; Construction</a><a href="accommodation.html">Accommodation Services</a><a href="contact.html">Contact Us</a></div>
+<div><h3>Contact</h3><a href="mailto:info@camstays.ca">info@camstays.ca</a><a href="tel:+12506825977">+1 250 682 5977</a><span>560 Singh Street, Kamloops, British Columbia, Canada</span><span>Monday–Friday · 9:00 AM–6:00 PM</span></div>
+</div><div class="copyright"><span>© <span id="year"></span> CAMSTAYS LTD. All rights reserved.</span><span>Property · Construction · Accommodation</span></div>
+</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 let projects=[],statusFilter='all',categoryFilter='all';
